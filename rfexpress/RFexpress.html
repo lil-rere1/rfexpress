@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Pathway | Study Abroad Consultants</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #fafcff;
+      color: #1a2b3e;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ---------- HEADER & NAV ---------- */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #0a3d62;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: #2e86de;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #2c3e50;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #2e86de;
+    }
+
+    .btn-outline {
+      border: 2px solid #2e86de;
+      background: transparent;
+      color: #2e86de;
+      padding: 0.6rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: #2e86de;
+      color: white;
+    }
+
+    /* ---------- BUTTONS ---------- */
+    .btn-primary {
+      background: #2e86de;
+      border: none;
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      box-shadow: 0 6px 12px rgba(46, 134, 222, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: #1e6bc4;
+      transform: translateY(-2px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      background: linear-gradient(135deg, #e9f2fe 0%, #ffffff 100%);
+      border-radius: 40px;
+      margin: 1.5rem 0 3rem;
+      padding: 3rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+    }
+
+    .hero-content {
+      flex: 1 1 300px;
+    }
+
+    .hero-content h1 {
+      font-size: 3rem;
+      line-height: 1.2;
+      letter-spacing: -1px;
+      color: #0a3d62;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-content h1 i {
+      color: #2e86de;
+      font-size: 2.5rem;
+      margin-right: 0.2rem;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #3e5a76;
+      margin-bottom: 2rem;
+      max-width: 500px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .stat-item h3 {
+      font-size: 2rem;
+      color: #0a3d62;
+    }
+
+    .stat-item p {
+      font-size: 0.95rem;
+      color: #54708d;
+    }
+
+    .hero-image {
+      flex: 1 1 280px;
+      background: #c9e2ff;
+      border-radius: 50% 50% 30% 70% / 60% 40% 60% 40%;
+      height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1a4c7a;
+      font-size: 5rem;
+      box-shadow: 0 20px 25px -8px rgba(46, 134, 222, 0.2);
+    }
+
+    /* ---------- DESTINATIONS ---------- */
+    .section-title {
+      font-size: 2.2rem;
+      color: #0a3d62;
+      margin: 3rem 0 1.5rem;
+      letter-spacing: -0.5px;
+    }
+
+    .section-title i {
+      color: #2e86de;
+      margin-right: 0.5rem;
+    }
+
+    .destinations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .dest-card {
+      background: white;
+      border-radius: 24px;
+      padding: 1.8rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e9f0f7;
+      transition: all 0.25s;
+    }
+
+    .dest-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 35px -10px rgba(46, 134, 222, 0.15);
+      border-color: #b7d9ff;
+    }
+
+    .dest-icon {
+      font-size: 3rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .dest-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .dest-card p {
+      color: #54708d;
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .dest-card .price {
+      font-weight: 700;
+      color: #0a3d62;
+      background: #e9f2fe;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      display: inline-block;
+      font-size: 0.9rem;
+    }
+
+    /* ---------- CONSULTATION SECTION ---------- */
+    .consult-section {
+      background: #0a3d62;
+      border-radius: 40px;
+      padding: 3rem 2rem;
+      margin: 3rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      color: white;
+    }
+
+    .consult-text h2 {
+      font-size: 2.2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .consult-text p {
+      opacity: 0.85;
+      max-width: 500px;
+      font-size: 1.1rem;
+    }
+
+    .consult-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .consult-form input {
+      padding: 1rem 1.5rem;
+      border-radius: 60px;
+      border: none;
+      font-size: 1rem;
+      min-width: 240px;
+      flex: 1;
+      outline: 2px solid transparent;
+      transition: outline 0.2s;
+    }
+
+    .consult-form input:focus {
+      outline: 2px solid #2e86de;
+    }
+
+    .consult-form .btn-primary {
+      background: #ffb142;
+      color: #0a3d62;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    .consult-form .btn-primary:hover {
+      background: #ffa032;
+    }
+
+    .form-message {
+      flex-basis: 100%;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #c8e2ff;
+      margin-top: 0.5rem;
+    }
+
+    /* ---------- TESTIMONIALS ---------- */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0 3rem;
+    }
+
+    .testimonial-card {
+      background: white;
+      border-radius: 24px;
+      padding: 1.8rem;
+      box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e9f0f7;
+    }
+
+    .testimonial-card i {
+      color: #2e86de;
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-card p {
+      font-style: italic;
+      color: #2c3e50;
+      margin-bottom: 1.2rem;
+    }
+
+    .student {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .student-avatar {
+      background: #c9e2ff;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #0a3d62;
+    }
+
+    .student-info h4 {
+      font-size: 1rem;
+    }
+
+    .student-info span {
+      font-size: 0.85rem;
+      color: #54708d;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      border-top: 1px solid #dbe6f0;
+      padding: 2rem 0;
+      margin-top: 3rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: #54708d;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: #2c3e50;
+      margin-left: 1.5rem;
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      color: #2e86de;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 700px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+      .hero-stats {
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .consult-section {
+        flex-direction: column;
+        text-align: center;
+      }
+      .consult-form {
+        justify-content: center;
+      }
+      footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .footer-links a {
+        margin: 0 0.75rem;
+      }
+    }
+</style>
+<title>RF EXPRESS </title>
+</head>
+<body>
+  <div class="container">
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="logo">RF<span>EXPRESS</span></div>
+      <ul class="nav-links">
+        <li><a href=" ">Home</a ></li>
+        <li><a href="#">Destinations</a ></li>
+        <li><a href="#">Services</a ></li>
+        <li><a href="#">Testimonials</a ></li>
+        <li><a href="#">Contact</a ></li>
+      </ul>
+      <button class="btn-outline" id="freeConsultBtn">Free Consultation</button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1><i class="fas fa-graduation-cap"></i> Your bridge to world-class education</h1>
+        <p>Expert guidance for university admissions, scholarships, and visa success. We turn your study abroad dream into reality.</p >
+        <button class="btn-primary" id="startApplicationBtn">Start your application →</button>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <h3>50+</h3>
+            <p>Students placed</p >
+          </div>
+          <div class="stat-item">
+            <h3>98%</h3>
+            <p>Visa success</p >
+          </div>
+          <div class="stat-item">
+            <h3>4+</h3>
+            <p>Countries</p >
+          </div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <i class="fas fa-globe-americas"></i>
+      </div>
+    </section>
+
+    <!-- DESTINATIONS -->
+    <h2 class="section-title"><i class="fas fa-map-pin"></i> Popular destinations</h2>
+    <div class="destinations-grid" id="destinationsGrid">
+      <!-- cards will be injected by JS (fallback static) -->
+    </div>
+
+    <!-- CONSULTATION + BACKEND SIMULATION -->
+    <section class="consult-section" id="consultSection">
+      <div class="consult-text">
+        <h2>Get expert advice</h2>
+        <p>Book a free 30-minute session with our counselors. We’ll map your journey.</p >
+      </div>
+      <div class="consult-form" id="consultFormWrapper">
+        <input type="email" id="consultEmail" placeholder="Your email address" required>
+        <button class="btn-primary" id="consultSubmitBtn">Request callback</button>
+        <div class="form-message" id="formMessage"></div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <h2 class="section-title"><i class="fas fa-star"></i> Student stories</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <i class="fas fa-quote-left"></i>
+        <p>RF Express made my MIT dream possible. They guided me through every step on getting my scholarship.</p >
+        <div class="student">
+          <div class="student-avatar">AK</div>
+          <div class="student-info">
+            <h4>Ananya Kapoor</h4>
+            <span>MS in CS, MIT</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <i class="fas fa-quote-left"></i>
+        <p>The visa process felt effortless. Their mock interviews and document checks were spot on!</p >
+        <div class="student">
+          <div class="student-avatar">JM</div>
+          <div class="student-info">
+            <h4>James Miller</h4>
+            <span>BSC, ACCOUNTING</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <i class="fas fa-quote-left"></i>
+        <p>Got a 60% scholarship thanks to their profile evaluation. Highly recommend for ambitious students.</p >
+        <div class="student">
+          <div class="student-avatar">SP</div>
+          <div class="student-info">
+            <h4>Sofia Petrova</h4>
+            <span>BSc Economics, UBC</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div>© 2026 RF EXPRESS — study abroad consultants</div>
+      <div class="footer-links">
+        <a href="#">Privacy</a >
+        <a href="#">Terms</a >
+        <a href="#">Contact us</a >
+      </div>
+    </footer>
+     <script>
+    (function() {
+      "use strict";
+      // This mimics a simple backend API that handles consultation requests,
+      // destination data, and application starts.
+      const Backend = {
+        // In-memory storage (like a lightweight database)
+        consultRequests: [],
+        
+        // Destination data (could come from a database)
+        destinations: [
+          { id: 'ch', country: 'China', icon: 'CH', description: 'Top-ranked universities & diverse programs', price: 'From $1k / year' },
+          { id: 'uk', country: 'United Kingdom', icon: '🇬🇧', description: 'Historic institutions & 2-years post-study work', price: 'From £10k / year' },
+          { id: 'portugal', country: 'Portugal', icon: 'PG', description: 'Affordable education & PR pathways', price: 'From  £10k / year' },
+          { id: 'india', country: 'India', icon: 'IN', description: 'Low tuition fees & engineering excellence', price: 'From $2K (public)' },
+        ],
+
+        // GET /destinations
+        getDestinations: function() {
+          return this.destinations;
+        },
+
+        // POST /consultation
+        submitConsultation: function(email) {
+          if (!email || !email.includes('@') || !email.includes('.')) {
+            return { success: false, message: 'Please enter a valid email address.' };
+          }
+          // Simulate network delay (like a real backend)
+          const request = { email, timestamp: new Date().toISOString() };
+          this.consultRequests.push(request);
+          console.log('Backend: consultation saved →', request);
+          // Simulate a server response
+          return { 
+            success: true, 
+            message: `✓ Thanks! A counselor will reach out to ${email} within 24h.`,
+            count: this.consultRequests.length
+          };
+        },
+
+        // POST /start-application (simulated)
+        startApplication: function(email = 'guest') {
+          console.log(`Backend: Application process initiated for ${email}`);
+          return { success: true, message: 'Application portal ready (demo). Check your email.' };
+        }
+      };
+
+      // ---------- FRONTEND CONTROLLER ----------
+      // DOM elements
+      const destinationsGrid = document.getElementById('destinationsGrid');
+      const consultEmailInput = document.getElementById('consultEmail');
+      const consultSubmitBtn = document.getElementById('consultSubmitBtn');
+      const formMessage = document.getElementById('formMessage');
+      const startApplicationBtn = document.getElementById('startApplicationBtn');
+      const freeConsultBtn = document.getElementById('freeConsultBtn');
+
+      // --- Render destination cards from backend data ---
+      function renderDestinations() {
+        const destinations = Backend.getDestinations();
+        destinationsGrid.innerHTML = destinations.map(dest => `
+          <div class="dest-card">
+            <div class="dest-icon">${dest.icon}</div>
+            <h3>${dest.country}</h3>
+            <p>${dest.description}</p >
+            <span class="price">${dest.price}</span>
+          </div>
+        `).join('');
+      }
+
+      // --- Show form message helper ---
+      function showMessage(text, isError = false) {
+        if (formMessage) {
+          formMessage.textContent = text;
+          formMessage.style.color = isError ? '#ffb3b3' : '#c8e2ff';
+        }
+      }
+
+      // --- Handle consultation form submission (calls backend) ---
+      function handleConsultation(e) {
+        e.preventDefault();
+        const email = consultEmailInput.value.trim();
+        if (!email) {
+          showMessage('Please enter your email address.', true);
+          return;
+        }
+
+        // Disable button to prevent double submission
+        consultSubmitBtn.disabled = true;
+        consultSubmitBtn.textContent = 'Sending...';
+        
+        // Simulate async network request to backend
+        setTimeout(() => {
+          const result = Backend.submitConsultation(email);
+          showMessage(result.message, !result.success);
+
+          if (result.success) {
+            consultEmailInput.value = ''; // clear input on success
+            // optionally reset message after a while
+            setTimeout(() => {
+              if (formMessage.textContent.includes('Thanks!')) {
+                formMessage.textContent = '';
+              }
+            }, 6000);
+          }
+          
+          consultSubmitBtn.disabled = false;
+          consultSubmitBtn.textContent = 'Request callback';
+        }, 450); // simulate network latency
+      }
+
+      // --- Start application (simulated backend call) ---
+      function handleStartApplication() {
+        const email = consultEmailInput.value.trim();
+        // Just call backend simulation
+        const result = Backend.startApplication(email || 'guest');
+        console.log(result.message);
+        // Provide UI feedback
+        showMessage('🚀 ' + result.message, false);
+        // Scroll to consultation section to show message
+        document.getElementById('consultSection').scrollIntoView({ behavior: 'smooth' });
+        // Put sample email if empty
+        if (!email) {
+          consultEmailInput.value = 'you@example.com';
+        }
+      }
+
+      // --- Free consultation button (scrolls & focuses) ---
+      function handleFreeConsult() {
+        document.getElementById('consultSection').scrollIntoView({ behavior: 'smooth' });
+        consultEmailInput.focus();
+        showMessage('Enter your email to get a free consultation call.', false);
+      }
+
+      // --- Attach event listeners ---
+      function init() {
+        // Render destinations
+        renderDestinations();
+
+        // Form submission
+        if (consultSubmitBtn) {
+          consultSubmitBtn.addEventListener('click', handleConsultation);
+        }
+        // Allow enter key in email input to trigger consultation (with form)
+        if (consultEmailInput) {
+          consultEmailInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              handleConsultation(e);
+            }
+          });
+        }
+
+        // Start application button
+        if (startApplicationBtn) {
+          startApplicationBtn.addEventListener('click', handleStartApplication);
+        }
+
+        // Free consultation nav button
+        if (freeConsultBtn) {
+          freeConsultBtn.addEventListener('click', handleFreeConsult);
+        }
+
+        // Pre-fill message for better UX
+        showMessage('No spam. Just guidance.', false);
+      }
+
+      // Run when DOM ready
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+
+      // Expose backend for debugging (optional)
+      window.GlobalPathwayBackend = Backend;
+    })();
+  </script>
+</body>
+</html>
